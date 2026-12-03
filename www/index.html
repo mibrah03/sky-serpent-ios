@@ -393,6 +393,7 @@ div.opt{box-sizing:border-box}
 .noads svg{width:100%;height:100%;display:block}
 .noads:active{opacity:.8}
 .noads[hidden]{display:none}
+.h-tiles.two{grid-template-columns:repeat(2,calc((100% - 3*var(--tg,22px))/4))!important;justify-content:center}
 .h-logo{position:absolute;left:0;right:0;top:calc(112*var(--mw));height:clamp(70px,calc(100dvh - var(--sat,0px) - var(--sab,0px) - 1196*var(--m) - 112*var(--mw) - 6px),calc(330*var(--m)));display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:2;pointer-events:none}
 .h-logo img{height:calc(100% - 34*var(--m));max-height:calc(250*var(--m));width:auto;max-width:86%;object-fit:contain;filter:drop-shadow(0 calc(6*var(--m)) calc(10*var(--m)) rgba(0,0,0,.45))}
 .h-logo p{margin:calc(8*var(--m)) 0 0;font-size:min(calc(21*var(--m)),2.7vw);font-weight:500;letter-spacing:.28em;color:#e8eeff;text-shadow:0 1px 4px #000;white-space:nowrap}
@@ -2152,7 +2153,7 @@ function renderWorld(){
 
 /* ---------- flow ---------- */
 const SCREENS=['blast','reward','home','pause','complete','fail','outlives','unlimited','store','pro','shop','settings','privacy','swap','ending','map','daily','notifAsk','claim'];
-function show(id){SCREENS.forEach(s=>$(s).hidden=s!==id);$('noAdsBtn').hidden=!!S.pro||!(window.SKY_CONFIG&&SKY_CONFIG.adsEnabled);$('hud').hidden=id!==null;$('gtop').hidden=!['home','fail','settings'].includes(id);if(!$('gtop').hidden)renderTop();if(id==='home')renderHome();if(id==='store')renderStore();if(id==='outlives')renderOut();if(id==='pro')renderPro();if(id==='shop')renderShop()}
+function show(id){if(id==='pro'&&noShop()){toast('Pro is coming soon!');return}SCREENS.forEach(s=>$(s).hidden=s!==id);$('noAdsBtn').hidden=!!S.pro||!(window.SKY_CONFIG&&SKY_CONFIG.adsEnabled)||noShop();if(noShop()){$('proBtn').hidden=$('storeBtn').hidden=$('oShop').hidden=true;document.querySelector('.h-tiles').classList.add('two')}$('hud').hidden=id!==null;$('gtop').hidden=!['home','fail','settings'].includes(id);if(!$('gtop').hidden)renderTop();if(id==='home')renderHome();if(id==='store')renderStore();if(id==='outlives')renderOut();if(id==='pro')renderPro();if(id==='shop')renderShop()}
 function toast(msg){const el=$('toast');el.textContent=msg;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>el.hidden=true,2400)}
 const heartSvg=c=>`<svg viewBox="0 0 24 22"><path d="M12 21S2 14.6 2 7.6A5.3 5.3 0 0112 4.3a5.3 5.3 0 0110 3.3C22 14.6 12 21 12 21z" fill="${c}" stroke="rgba(255,255,255,.35)" stroke-width="1"/></svg>`;
 function planetRange(i){const from=i?PLANETS[i-1].to+1:1,to=Math.min(PLANETS[i].to,FINAL_LEVEL);return{from,to}}
@@ -2868,7 +2869,7 @@ function countUp(el,to,ms,delay){el.textContent='0';const t0=performance.now()+d
 function renderStore(){
   $('sCoins').textContent=fmt(S.coins);
   const grid=$('sGrid');grid.innerHTML='';
-  for(const h of HELMETS){
+  for(const h of HELMETS){if(h.pro&&noShop()&&!ownsHelmet(h))continue;
     const owned=S.owned.includes(h.id)||(h.pro&&S.pro),on=S.helmet===h.id;
     const card=document.createElement('div');card.className='card'+(on?' on':'');
     const c=document.createElement('canvas');c.width=192;c.height=192;card.appendChild(c);
@@ -2904,7 +2905,8 @@ const NONCONSUMABLE={pro_upgrade:()=>{if(!S.pro)grantPro();else for(const h of H
 HELMETS.forEach(h=>{if(h.pid)NONCONSUMABLE[h.pid]=()=>{if(!S.owned.includes(h.id))S.owned.push(h.id)}});
 const ALL_IDS=[...PACKS.map(p=>p.id),'starter_pack','pro_upgrade',...HELMETS.filter(h=>h.pid).map(h=>h.pid)];
 const STORE={live:false,prices:{},busy:false};
-const priceOf=(pid,usd)=>STORE.live?(STORE.prices[pid]||null):'$'+usd;
+const noShop=()=>!!(window.Native&&window.Native.isApp)&&!STORE.live;
+const priceOf=(pid,usd)=>STORE.live?(STORE.prices[pid]||null):noShop()?null:'$'+usd;
 function applyOwned(ids){let changed=false;for(const id of ids){const f=NONCONSUMABLE[id];if(f){const before=JSON.stringify(S);f();if(JSON.stringify(S)!==before)changed=true}}if(changed)save();return changed}
 async function setupStore(){
   const N=window.Native,cfg=window.SKY_CONFIG||{};
@@ -2929,7 +2931,7 @@ async function recoverPurchases(){
 }
 function refreshAll(){if(!$('shop').hidden)renderShop();if(!$('store').hidden)renderStore();if(!$('pro').hidden)renderPro();if(!$('home').hidden)renderHome();if(!$('outlives').hidden)renderOut()}
 let shopFrom='home',pending=null;
-function openShop(from){shopFrom=from||'home';show('shop')}
+function openShop(from){if(noShop()){toast('Earn coins by climbing, catching coin trails and daily rewards!');return}shopFrom=from||'home';show('shop')}
 const pile=n=>{let h='';for(let i=0;i<n;i++)h+=`<span class="coin" style="left:${[14,2,26,8,22][i]}px;top:${[18,14,14,4,4][i]}px"></span>`;return h};
 function renderShop(){
   $('shCoins').textContent=fmt(S.coins);
