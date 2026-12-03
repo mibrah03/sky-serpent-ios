@@ -1,0 +1,25 @@
+{
+  "appId": "com.skyserpent.game",
+  "appName": "Sky Serpent",
+  "webDir": "www",
+  "backgroundColor": "#060a17",
+  "ios": {
+    "backgroundColor": "#060a17",
+    "contentInset": "never",
+    "scrollEnabled": false
+  },
+  "plugins": {
+    "SystemBars": {
+      "insetsHandling": "css",
+      "style": "DARK"
+    },
+    "SplashScreen": {
+      "launchAutoHide": false,
+      "backgroundColor": "#060a17",
+      "showSpinner": false
+    },
+    "LocalNotifications": {
+      "iconColor": "#FFB63D"
+    }
+  }
+}

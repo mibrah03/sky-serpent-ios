@@ -1,0 +1,20 @@
+{
+  "name": "sky-serpent-ios",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Sky Serpent: Meteor Rush - iPhone app",
+  "scripts": { "sync": "cap sync ios" },
+  "dependencies": {
+    "@capacitor-community/admob": "^8.0.0",
+    "@capacitor-community/in-app-review": "^8.0.0",
+    "@capacitor/app": "^8.0.0",
+    "@capacitor/core": "^8.0.0",
+    "@capacitor/haptics": "^8.0.0",
+    "@capacitor/ios": "^8.0.0",
+    "@capacitor/local-notifications": "^8.0.0",
+    "@capacitor/splash-screen": "^8.0.0",
+    "@capacitor/status-bar": "^8.0.0",
+    "@revenuecat/purchases-capacitor": "^12.0.0"
+  },
+  "devDependencies": { "@capacitor/cli": "^8.0.0" }
+}

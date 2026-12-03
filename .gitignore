@@ -1,0 +1,11 @@
+node_modules/
+ios/App/App/public/
+ios/App/App/capacitor.config.json
+ios/App/App/config.xml
+ios/App/build/
+ios/DerivedData/
+xcuserdata/
+*.p8
+*.p12
+*.mobileprovision
+.DS_Store
