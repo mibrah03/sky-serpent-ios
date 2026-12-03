@@ -32,8 +32,8 @@ window.SKY_CONFIG = {
     // AdMob > Apps > Sky Serpent > Ad units > your Rewarded unit (has a /)
     rewardedId: 'ca-app-pub-8657158036741904/7583934328',
     // iPhone: AdMob > Apps > Sky Serpent (iOS) > Rewarded unit. Until this is filled in, iPhone shows test ads.
-    rewardedIdIos: '',
+    rewardedIdIos: 'ca-app-pub-8657158036741904/5533955637',
     // Keep true while testing so you only see Google's test ads. Set false for the real release.
-    testMode: true
+    testMode: false
   }
 };
