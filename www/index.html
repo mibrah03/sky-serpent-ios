@@ -694,6 +694,7 @@ div.opt{box-sizing:border-box}
 .kc-b{height:46px;padding:0 18px;border-radius:14px;border:0;display:flex;align-items:center;justify-content:center;gap:7px;font:900 16px var(--display);color:#fff;cursor:pointer}
 .kc-no{width:62px;padding:0}
 .kc-b svg{height:20px;width:auto}
+.kc-b svg.fe{height:24px}
 .kc-no{background:linear-gradient(#e2475a,#b3253a);box-shadow:0 4px 0 #7a1424}
 .kc-yes{min-width:130px;background:linear-gradient(#58d14a,#2e9e2a);box-shadow:0 4px 0 #1d6b1a}
 .kc-b:active{transform:translateY(3px);box-shadow:none}
@@ -2293,14 +2294,15 @@ function showFail(){
   $('fGear').hidden=r.deathReason!=='helmet'&&wearOf(S.helmet)>=25;
   show('fail');
 }
-let kcT=null;
+let kcT=null,kcCam=null;
 function keepClimbing(){const r=run;if(!r||st!=='dead')return;const left=(r.continues||0)<3,ad=left&&!r.adCont&&ADS.avail(),fe=left&&S.inv.revive>0;
   if(!ad&&!fe)return;
   $('kcImg').src=document.querySelector('.ld-ring img').src;
   $('kcYes').hidden=!ad;$('kcYesL').textContent=S.pro?'FREE':'WATCH';
   $('kcSub').textContent=ad?(S.pro?'Pro: carry on from here, no ad':'Watch a short ad and carry on from '+Math.floor(r.meters)+' m'):'Use a Phoenix Feather and carry on from '+Math.floor(r.meters)+' m';
   const f=$('kcFeather');f.hidden=!fe;f.textContent=ad?`Or use a Phoenix Feather (${S.inv.revive})`:'';
-  if(!ad&&fe){$('kcYes').hidden=false;$('kcYesL').textContent='FEATHER';f.hidden=true}
+  const ico=$('kcYes').querySelector('svg');if(!kcCam)kcCam=ico.outerHTML;ico.outerHTML=(!ad&&fe)?FEATHER_SVG:kcCam;
+  if(!ad&&fe){$('kcYes').hidden=false;$('kcYesL').textContent='USE FEATHER';$('kcYes').setAttribute('aria-label','Use a Phoenix Feather to continue');f.hidden=true}else $('kcYes').setAttribute('aria-label','Watch an ad to continue');
   $('kcYes').dataset.mode=ad?'ad':'feather';
   $('kc').hidden=false;let left2=5;$('kcNum').textContent=left2;const pr=$('kcProg');pr.style.transition='none';pr.style.strokeDashoffset='0';void pr.offsetWidth;pr.style.transition='stroke-dashoffset 5s linear';pr.style.strokeDashoffset='339.3';
   clearInterval(kcT);kcT=setInterval(()=>{left2--;$('kcNum').textContent=Math.max(0,left2);snd(500,.06,'square',.03);if(left2<=0)kcClose()},1000)}
