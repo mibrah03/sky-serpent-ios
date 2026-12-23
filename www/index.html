@@ -2985,7 +2985,9 @@ const ADS={
   label(txt,proTxt){return S.pro?proTxt:txt},
   async watch(){
     if(S.pro)return true;
-    const n=this.nat();
+    let n=this.nat();
+    if(n&&!n.ready){await initAds();n=this.nat()}
+    if(n&&!n.ready){toast('No ad is ready right now. Try again in a minute.');return false}
     if(n){MUSIC.stop&&MUSIC.stop();const r=await n.showRewarded();MUSIC.start&&MUSIC.start();
       if(!r.ok)toast(r.reason==='closed-early'?'Watch the whole ad to get the reward.':'No ad is ready right now. Try again in a minute.');
       return r.ok}
@@ -3006,7 +3008,7 @@ function renderPro(){
 }
 function renderOut(){
   tickLives();
-  const ads=ADS.avail();$('adBtn').hidden=!ads;$('adNote').hidden=!ads||!!(window.Native&&window.Native.isApp)||S.pro;if(!$('adBtn').disabled)$('adLabel').textContent=ADS.label('Watch an ad for 1 free life','Get 1 free life (Pro)');
+  const ads=ADS.on()&&!unlimited();$('adBtn').hidden=!ads;$('adNote').hidden=!ads||!!(window.Native&&window.Native.isApp)||S.pro;if(!$('adBtn').disabled)$('adLabel').textContent=ADS.label('Watch an ad for 1 free life','Get 1 free life (Pro)');
   $('oTimer').textContent=mmss(S.lifeTs+REGEN-Date.now());
   $('refillBtn').disabled=S.coins<REFILL;
   if(S.lives>0||unlimited()){goHome();toast('You have lives again!')}
