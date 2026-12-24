@@ -3025,7 +3025,9 @@ async function setupStore(){
   const r=await N.initStore(ALL_IDS);
   if(r.live){STORE.live=true;STORE.prices=r.prices;if(r.missing&&r.missing.length)console.warn('Missing in store:',r.missing.join(', '));
     applyOwned(await N.owned());await recoverPurchases();}
-  else if(N.isApp)STORE.error=r.reason;
+  else if(N.isApp)STORE.error=r.reason+(r.error?': '+r.error:'');
+  STORE.info=r.live?('connected, '+Object.keys(r.prices||{}).length+' items'+(r.missing&&r.missing.length?', missing '+r.missing.length:'')):('off ('+(STORE.error||r.reason)+')');
+  const sv=$('setVersion');if(sv)sv.textContent='1.0.2 · store '+STORE.info;
   refreshAll();
 }
 // What each purchase delivers, used to hand over anything paid for but never received
