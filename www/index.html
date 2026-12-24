@@ -3027,7 +3027,7 @@ async function setupStore(){
     applyOwned(await N.owned());await recoverPurchases();}
   else if(N.isApp)STORE.error=r.reason+(r.error?': '+r.error:'');
   STORE.info=r.live?('connected, '+Object.keys(r.prices||{}).length+' items'+(r.missing&&r.missing.length?', missing '+r.missing.length:'')):('off ('+(STORE.error||r.reason)+')');
-  const sv=$('setVersion');if(sv)sv.textContent='1.0.2 · store '+STORE.info;
+  
   refreshAll();
 }
 // What each purchase delivers, used to hand over anything paid for but never received
@@ -3046,7 +3046,7 @@ function refreshAll(){syncShopButtons();if(!$('shop').hidden)renderShop();if(!$(
 let shopFrom='home',pending=null;
 function openShop(from){if(noShop()){toast('Earn coins by climbing, catching coin trails and daily rewards!');return}shopFrom=from||'home';show('shop')}
 const pile=n=>{let h='';for(let i=0;i<n;i++)h+=`<span class="coin" style="left:${[14,2,26,8,22][i]}px;top:${[18,14,14,4,4][i]}px"></span>`;return h};
-function renderShop(){
+function renderShop(){$('shopNote').hidden=!!STORE.live;
   $('shCoins').textContent=fmt(S.coins);
   $('shopNote').textContent=STORE.live?'Payments are handled by Google Play.':window.Native&&window.Native.isApp?'Store not connected yet: purchases are test-only.':'Test store: no real charges.';
   $('restoreBtn').hidden=!STORE.live;
@@ -3114,7 +3114,7 @@ function renderPro(){
   const pp=priceOf('pro_upgrade',PRO_USD);
   $('proToggle').textContent=S.pro?'PRO ACTIVE ✓':pp?'GET PRO · '+pp:'UNAVAILABLE';
   $('proToggle').disabled=!S.pro&&!pp;
-  $('proNote').textContent=STORE.live?(S.pro?'Thanks for supporting Sky Serpent!':'One-time purchase through Google Play.'):(S.pro?'Tap again to turn Pro off (test build only).':'Test purchase: you will not be charged.');
+  $('proNote').textContent=STORE.live?(S.pro?'Thanks for supporting Sky Serpent!':('One-time purchase through '+(/iPhone|iPad|iPod/.test(navigator.userAgent)?'the App Store.':'Google Play.'))):(S.pro?'Tap again to turn Pro off (test build only).':'Test purchase: you will not be charged.');
   $('proNoAds').hidden=!ADS.on();
 }
 function renderOut(){
