@@ -3,7 +3,7 @@ window.SKY_CONFIG = {
   // From RevenueCat > Project settings > API keys > your Google Play app (starts with "goog_")
   revenueCatGoogleKey: 'PASTE_GOOGLE_KEY_HERE',
   // Only needed later for the iPhone version (starts with "appl_")
-  revenueCatAppleKey: 'PASTE_APPLE_KEY_HERE',
+  revenueCatAppleKey: 'appl_pRSSdFHCWxvRvNOEFBMuxdJxoYi',
   // Turn on to see purchase details in Android Studio's Logcat while testing
   debugPurchases: false,
   // Shown in Settings and in the in-app privacy policy. Use the same email as your Play listing.
