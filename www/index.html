@@ -1128,13 +1128,14 @@ div.opt{box-sizing:border-box}
       <h2 class="hot">SKY SERPENT PRO</h2>
       <p class="sub" id="proSub">ONE-TIME PURCHASE</p>
       <ul class="ben">
-        <li><i>⛑</i>Every helmet: all 5 store helmets plus the exclusive Eclipse</li>
+        <li><i>🐉</i>Every character right away: Rocky, Speedy and the legendary Nova</li>
+        <li><i>⛑</i>The exclusive Eclipse helmet</li>
         <li><i>2×</i>Double coins from every level</li>
         <li><i>⚡</i>Helmets repair twice as fast</li>
         <li><i>🚀</i>Bonus: 10 Rocket Boosts and 5 repair kits</li>
         <li id="proNoAds"><i>⏭</i>Skip every ad and still get the reward</li>
       </ul>
-      <p class="proto" id="proValue">Helmets alone cost $13.96 bought separately.</p>
+      <p class="proto" id="proValue">Store helmets and coins are still earned or bought as usual.</p>
       <button class="btn gold big" id="proToggle">ACTIVATE PRO</button>
       <p class="proto" id="proNote">Prototype: no real payment is taken.</p>
     </div>
@@ -1905,7 +1906,7 @@ function drawHead(g,x,y,R,h,a,face){
   if(h.id==='eclipse'){g.globalCompositeOperation='lighter';for(const ex of[.06,.3]){const gr=g.createRadialGradient(w*ex-w*.08,-hh*.06,0,w*ex-w*.08,-hh*.06,R*.35);gr.addColorStop(0,'rgba(255,220,90,.95)');gr.addColorStop(1,'rgba(255,160,40,0)');g.fillStyle=gr;g.beginPath();g.arc(w*ex-w*.08,-hh*.06,R*.35,0,7);g.fill()}}
   g.restore();
 }
-const ownsChar=c=>c.pro?!!S.pro:(c.ads===0||(S.chars||[]).includes(c.id));
+const ownsChar=c=>c.ads===0||!!S.pro||(!c.pro&&(S.chars||[]).includes(c.id));
 const curChar=()=>CHARS.find(c=>c.id===S.char&&ownsChar(c))||CHARS[0];
 function drawPlayerHead(g,x,y,R,h,a,face){
   const c=curChar(),im=IMG['c_'+c.id];
@@ -3093,7 +3094,7 @@ const ADS={
 };
 async function initAds(){const n=ADS.nat();if(!ADS.on()||!n)return;const r=await n.init((window.SKY_CONFIG||{}).admob);
   if(r&&r.privacyOptions&&$('setAdPrivacy'))$('setAdPrivacy').hidden=false}
-function grantPro(){S.pro=true;for(const h of HELMETS)if(!S.owned.includes(h.id))S.owned.push(h.id);for(const h of HELMETS)S.wear[h.id]=100;S.helmet='eclipse'}
+function grantPro(){S.pro=true;if(!S.owned.includes('eclipse'))S.owned.push('eclipse');S.wear.eclipse=100}
 function renderPro(){
   const pp=priceOf('pro_upgrade',PRO_USD);
   $('proToggle').textContent=S.pro?'PRO ACTIVE ✓':pp?'GET PRO · '+pp:'UNAVAILABLE';
