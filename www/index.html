@@ -951,7 +951,7 @@ div.opt{box-sizing:border-box}
     </div>
     <h2 class="store-title">CHARACTERS</h2>
     <div class="grid" id="cGrid"></div>
-    <p class="proto">Characters change how you look. Watch ads to unlock Rocky and Speedy, or get Pro to unlock everyone right away.</p>
+    <p class="proto" id="cNote">Characters change how you look. Watch ads to unlock Rocky and Speedy, or get Pro to unlock everyone right away.</p>
   </section>
 
   <section id="shop" class="screen" hidden style="background:rgba(4,7,18,.86)">
@@ -1920,7 +1920,8 @@ function drawHead(g,x,y,R,h,a,face){
   if(h.id==='eclipse'){g.globalCompositeOperation='lighter';for(const ex of[.06,.3]){const gr=g.createRadialGradient(w*ex-w*.08,-hh*.06,0,w*ex-w*.08,-hh*.06,R*.35);gr.addColorStop(0,'rgba(255,220,90,.95)');gr.addColorStop(1,'rgba(255,160,40,0)');g.fillStyle=gr;g.beginPath();g.arc(w*ex-w*.08,-hh*.06,R*.35,0,7);g.fill()}}
   g.restore();
 }
-const ownsChar=c=>c.ads===0||!!S.pro||(!c.pro&&(S.chars||[]).includes(c.id));
+const WEB=!!(window.SKY_CONFIG||{}).web,APPSTORE='https://apps.apple.com/app/id6842295043';
+const ownsChar=c=>c.ads===0||!!S.pro||(WEB&&!c.pro)||(!c.pro&&(S.chars||[]).includes(c.id));
 const curChar=()=>CHARS.find(c=>c.id===S.char&&ownsChar(c))||CHARS[0];
 function drawPlayerHead(g,x,y,R,h,a,face){
   const c=curChar(),im=IMG['c_'+c.id];
@@ -2993,6 +2994,7 @@ function countUp(el,to,ms,delay){el.textContent='0';const t0=performance.now()+d
 
 /* ---------- store / pro / out of lives ---------- */
 function renderChars(){
+  if(WEB&&$('cNote'))$('cNote').textContent='Characters change how you look. Nova is a Pro exclusive in the iPhone app.';
   const grid=$('cGrid');grid.innerHTML='';
   for(const c of CHARS){
     const owned=ownsChar(c),on=curChar().id===c.id,seen=(S.charAds||{})[c.id]||0;
@@ -3007,6 +3009,7 @@ function renderChars(){
     const b=document.createElement('button');
     if(on){b.className='equipped';b.textContent='Selected'}
     else if(owned){b.className='equip';b.textContent='Select';b.onclick=()=>{S.char=c.id;save();renderChars();snd(700,.1,'triangle')}}
+    else if(c.pro&&WEB){b.className='proonly';b.textContent='Get Nova in the iPhone app';b.onclick=()=>window.open(APPSTORE,'_blank')}
     else if(c.pro){b.className='proonly';if(noShop()){b.textContent='Pro · coming soon';b.disabled=true}else{b.textContent='Get it with Pro';b.onclick=()=>{proFrom='store';show('pro')}}}
     else{b.className='buy';b.textContent=`▶ Watch ad (${seen}/${c.ads})`;
       b.onclick=async()=>{if(b.disabled)return;b.disabled=true;const ok=await ADS.watch();b.disabled=false;if(!ok)return;

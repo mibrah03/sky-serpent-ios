@@ -9,7 +9,7 @@ window.SKY_CONFIG = {
   // Shown in Settings and in the in-app privacy policy. Use the same email as your Play listing.
   contactEmail: 'skyserpentgame@gmail.com',
   // Public web address of your privacy policy (the same link you give Google Play)
-  privacyPolicyUrl: 'https://mibrah03.github.io/sky-serpent/#privacy',
+  privacyPolicyUrl: 'https://skyserpentgames.github.io/#privacy',
   // Firebase (cloud save + challenge). Firebase console > Project settings > Your apps > Web app > Config
   firebase: {
     apiKey: 'AIzaSyD78QI3p9lvb1tF0xsfCjx9_IXBXdfwK0E',
