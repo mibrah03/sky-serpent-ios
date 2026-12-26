@@ -3059,7 +3059,7 @@ const NONCONSUMABLE={pro_upgrade:()=>{if(!S.pro)grantPro();else for(const h of H
 HELMETS.forEach(h=>{if(h.pid)NONCONSUMABLE[h.pid]=()=>{if(!S.owned.includes(h.id))S.owned.push(h.id)}});
 const ALL_IDS=[...PACKS.map(p=>p.id),'starter_pack','pro_upgrade',...HELMETS.filter(h=>h.pid).map(h=>h.pid)];
 const STORE={live:false,prices:{},busy:false};
-const noShop=()=>!!(window.Native&&window.Native.isApp)&&!STORE.live;
+const noShop=()=>!!(window.SKY_CONFIG||{}).web||(!!(window.Native&&window.Native.isApp)&&!STORE.live);
 const priceOf=(pid,usd)=>STORE.live?(STORE.prices[pid]||null):noShop()?null:'$'+usd;
 function applyOwned(ids){let changed=false;for(const id of ids){const f=NONCONSUMABLE[id];if(f){const before=JSON.stringify(S);f();if(JSON.stringify(S)!==before)changed=true}}if(changed)save();return changed}
 function syncShopButtons(){const ns=noShop();$('proBtn').hidden=$('storeBtn').hidden=$('oShop').hidden=ns;document.querySelector('.h-tiles').classList.toggle('three',ns)}
