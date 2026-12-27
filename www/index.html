@@ -2020,6 +2020,22 @@ function dragonWings(g,pts,D){
 function drawRockySprite(g,pts){
   const im=IMG.r_full,h0=pts[0],vic=st==='victory'||st==='complete',W0=84,H0=W0*im.height/im.width;
   const tilt=Math.max(-.32,Math.min(.32,(snake.vx||0)/900)),bob=Math.sin(t*(vic?5:8))*1.6,flap=1+Math.sin(t*(vic?5:9))*.035;
+  // long dragon tail trailing behind him, drawn first so it comes out from behind his body
+  const hipY=h0.y+H0*.36,tp=[{x:h0.x,y:hipY}];for(let i=2;i<pts.length;i++)if(pts[i].y>hipY+4)tp.push(pts[i]);
+  if(tp.length>2){const n=tp.length,Lp=[],Rp=[];
+    for(let i=0;i<n;i++){const a=tp[Math.max(0,i-1)],b=tp[Math.min(n-1,i+1)];let dx=b.x-a.x,dy=b.y-a.y;const l=Math.hypot(dx,dy)||1;dx/=l;dy/=l;
+      const w=10*(1-i/n)+1.5;Lp.push([tp[i].x-dy*w,tp[i].y+dx*w]);Rp.push([tp[i].x+dy*w,tp[i].y-dx*w])}
+    g.save();g.lineJoin='round';
+    // orange spikes along the top of the tail
+    for(let i=1;i<n-1;i+=2){const q=tp[i],a=tp[i-1],b=tp[i+1];let dx=b.x-a.x,dy=b.y-a.y;const l=Math.hypot(dx,dy)||1;dx/=l;dy/=l;
+      const w=10*(1-i/n)+1.5,sd=(snake.face||1)>0?1:-1,bx=q.x+dy*w*sd,by=q.y-dx*w*sd,k=4+5*(1-i/n);
+      g.fillStyle='#f0a050';g.beginPath();g.moveTo(bx-dx*k,by-dy*k);g.lineTo(bx+dy*k*sd*1.1,by-dx*k*sd*1.1);g.lineTo(bx+dx*k,by+dy*k);g.closePath();g.fill()}
+    const path=()=>{g.beginPath();g.moveTo(...Lp[0]);for(let i=1;i<n;i++)g.lineTo(...Lp[i]);const e=tp[n-1];g.lineTo(e.x,e.y);for(let i=n-1;i>=0;i--)g.lineTo(...Rp[i]);g.closePath()};
+    path();const gr=g.createLinearGradient(h0.x-12,0,h0.x+12,0);gr.addColorStop(0,'#2f7d32');gr.addColorStop(.5,'#5cb24a');gr.addColorStop(1,'#2f7d32');
+    g.fillStyle=gr;g.fill();g.strokeStyle='rgba(20,60,25,.85)';g.lineWidth=1.4;g.stroke();
+    // cream underside stripe
+    g.strokeStyle='rgba(235,225,180,.75)';g.lineCap='round';g.beginPath();g.moveTo(tp[0].x,tp[0].y);for(let i=1;i<n-1;i++){g.lineWidth=4*(1-i/n)+.6;g.lineTo(tp[i].x,tp[i].y)}g.stroke();
+    g.restore()}
   g.save();g.translate(h0.x,h0.y-2+bob);g.rotate(tilt);g.scale(((snake.face||1)>0?1:-1)*flap,1/flap);
   g.shadowColor='rgba(0,0,0,.35)';g.shadowBlur=8;g.drawImage(im,-W0*.53,-H0*.28,W0,H0);g.restore();
 }
@@ -2425,7 +2441,7 @@ function showFail(){
    $('adContL').textContent=ADS.label('Watch an ad to continue','Continue free (Pro)')}
   $('fChNote').hidden=has||!left||(left&&!r.adCont&&ADS.avail());
   $('retryBtn').textContent='TRY AGAIN';
-  $('fNote').textContent=(r.deathReason==='helmet'?`Your ${hn} broke.${can?' Continuing patches it to 25%.':''} `:'')+(can?'Help Cosmo continue from '+Math.floor(r.meters)+' m with 2 seconds of protection, or try again from the start'+(unlimited()?'.':' for 1 life.'):left?'Try again from the start'+(unlimited()?'.':' for 1 life.'):'No continues left for this attempt. Try again from the start'+(unlimited()?'.':' for 1 life.'));
+  $('fNote').textContent=(r.deathReason==='helmet'?`Your ${hn} broke.${can?' Continuing patches it to 25%.':''} `:'')+(can?'Help '+curChar().name+' continue from '+Math.floor(r.meters)+' m with 2 seconds of protection, or try again from the start'+(unlimited()?'.':' for 1 life.'):left?'Try again from the start'+(unlimited()?'.':' for 1 life.'):'No continues left for this attempt. Try again from the start'+(unlimited()?'.':' for 1 life.'));
   if(!can&&left&&!r.adCont&&ADS.avail())$('fNote').textContent=`Watch a short ad to continue from ${Math.floor(r.meters)}\u00a0m, or try again from the start${unlimited()?'':' for 1 life'}.`;
   $('fGear').hidden=r.deathReason!=='helmet'&&wearOf(S.helmet)>=25;
   show('fail');
