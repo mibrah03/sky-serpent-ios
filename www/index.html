@@ -1214,7 +1214,7 @@ const HELMETS=[
 ];
 const CHARS=[
   {id:'cosmo',name:'Cosmo',desc:'The original space snake',ads:0},
-  {id:'rocky',name:'Rocky',desc:'Tough little dragon',ads:3,hs:1,cx:.5,cy:.52,body:{base:'#1d5a2b',belly:'rgba(255,214,110,.42)',scale:'rgba(120,205,90,.38)',mark:'rgba(255,214,90,.38)',rim:'rgba(170,255,140,.42)'}},
+  {id:'rocky',name:'Rocky',desc:'Tough little dragon',ads:3,hs:1,cx:.5,cy:.52,body:{base:'#3a9a3c',belly:'rgba(225,245,170,.55)',scale:'rgba(150,225,110,.35)',mark:'rgba(40,110,45,.0)',rim:'rgba(190,255,160,.45)'}},
   {id:'speedy',name:'Speedy',desc:'Blazing fast phoenix',ads:5,hs:1.28,cx:.42,cy:.6,body:{base:'#a3300e',belly:'rgba(255,224,120,.45)',scale:'rgba(255,160,50,.42)',mark:'rgba(255,245,160,.55)',rim:'rgba(255,225,120,.65)',glow:'rgba(255,120,30,.85)'}},
   {id:'nova',name:'Nova',desc:'Legendary galaxy serpent',pro:true,hs:1.05,cx:.5,cy:.5,body:{base:'#24124a',belly:'rgba(110,190,255,.32)',scale:'rgba(170,120,255,.42)',mark:'rgba(255,214,90,.6)',rim:'rgba(255,214,90,.7)',glow:'rgba(150,100,255,.85)'}}
 ];
@@ -1976,23 +1976,24 @@ function dragonFire(g,x,y,face){
   g.fillStyle=core;g.beginPath();g.moveTo(mx-4,my);g.quadraticCurveTo(mx-face*6-8,my-L*.25,mx-face*8,my-L*.45);g.quadraticCurveTo(mx+8,my-L*.25,mx+4,my);g.fill();
   g.restore();
 }
-// Rocky gets a Chinese dragon's flowing mane, four clawed legs and a flame tuft on the tail
+// Rocky: back spikes, four little clawed legs and a spade tail tip
 function dragonExtras(g,pts,D){
   const n=pts.length;
-  for(let i=2;i<n-3;i+=2){const p=pts[i],d=D[i],a=Math.atan2(d[1],d[0]),sd=(i/2)%2?1:-1;
-    feather(g,p.x,p.y,a+sd*.45+Math.sin(t*9-i*.5)*.18,p.r*2.3,p.r*.7,'#ff6a2a','rgba(255,200,70,.9)')}
+  // little back spikes down the spine, like his picture
+  for(let i=2;i<n-2;i+=2){const p=pts[i],d=D[i],k=p.r*.55,nx=-d[1],ny=d[0];
+    g.fillStyle='#24692a';g.beginPath();g.moveTo(p.x-d[0]*k*.9,p.y-d[1]*k*.9);g.lineTo(p.x+d[0]*k*.5+nx*k*.55,p.y+d[1]*k*.5+ny*k*.55);g.lineTo(p.x+d[0]*k*.5-nx*k*.55,p.y+d[1]*k*.5-ny*k*.55);g.closePath();g.fill()}
   for(const li of[Math.round(n*.17),Math.round(n*.52)]){const p=pts[li];if(!p)continue;const d=D[li],a=Math.atan2(d[1],d[0]);
     for(const sd of[-1,1]){const sw=Math.sin(t*11+sd*Math.PI+li)*.35,sx=p.x-d[1]*p.r*.85*sd,sy=p.y+d[0]*p.r*.85*sd,la=a+sd*(Math.PI*.42)+sw,L=p.r*1.9,
       kx=sx+Math.cos(la)*L,ky=sy+Math.sin(la)*L,fa=la-sd*.6,fx=kx+Math.cos(fa)*L*.7,fy=ky+Math.sin(fa)*L*.7;
-      g.lineCap='round';g.strokeStyle='#1d5a2b';g.lineWidth=p.r*.9;g.beginPath();g.moveTo(sx,sy);g.lineTo(kx,ky);g.lineTo(fx,fy);g.stroke();
+      g.lineCap='round';g.strokeStyle='#2f7d32';g.lineWidth=p.r*.9;g.beginPath();g.moveTo(sx,sy);g.lineTo(kx,ky);g.lineTo(fx,fy);g.stroke();
       g.strokeStyle='rgba(150,230,110,.6)';g.lineWidth=p.r*.35;g.stroke();
-      g.strokeStyle='#ffd25a';g.lineWidth=1.3;for(const c of[-.5,0,.5]){g.beginPath();g.moveTo(fx,fy);g.lineTo(fx+Math.cos(fa+c)*3.6,fy+Math.sin(fa+c)*3.6);g.stroke()}}}
+      g.strokeStyle='#e9f5c8';g.lineWidth=1.3;for(const c of[-.5,0,.5]){g.beginPath();g.moveTo(fx,fy);g.lineTo(fx+Math.cos(fa+c)*3.6,fy+Math.sin(fa+c)*3.6);g.stroke()}}}
   const tl=pts[n-1],td=D[n-1],ta=Math.atan2(td[1],td[0]);
-  for(const c of[-.5,0,.5])feather(g,tl.x,tl.y,ta+c+Math.sin(t*8)*.2,11,3.2,'#ff5a1f','rgba(255,214,90,.85)');
+  g.save();g.translate(tl.x,tl.y);g.rotate(ta);g.fillStyle='#3f9a3a';g.strokeStyle='#1f5e24';g.lineWidth=1.2;g.beginPath();g.moveTo(-2,0);g.quadraticCurveTo(6,-8,13,0);g.quadraticCurveTo(6,8,-2,0);g.fill();g.stroke();g.restore();
 }
 // Rocky's big dragon wings: strong slow flaps while flying, wide open when a level is complete
 function dragonWings(g,pts,D){
-  const p=pts[3],d=D[3],vic=st==='victory'||st==='complete',fl=Math.sin(t*(vic?4:7.5)),Z=(vic?84:70),wx=.9+.14*fl;
+  const p=pts[3],d=D[3],vic=st==='victory'||st==='complete',fl=Math.sin(t*(vic?4:7.5)),Z=(vic?52:36),wx=.9+.14*fl;
   for(const sd of[-1,1]){
     // u runs out from the body, v runs from head to tail
     const at=(u,v)=>{const U=u*Z*wx+p.r*.5,V=(v-u*fl*.2)*Z;return[p.x-d[1]*U*sd+d[0]*V,p.y+d[0]*U*sd+d[1]*V]};
@@ -2008,7 +2009,7 @@ function dragonWings(g,pts,D){
     for(const[w,c]of[[5,'#14451f'],[3.2,'#4f9e3c'],[1.1,'rgba(205,255,160,.75)']]){g.strokeStyle=c;
       g.lineWidth=w;for(const q of tips){g.beginPath();g.moveTo(...wrist);g.lineTo(...q);g.stroke()}
       g.lineWidth=w*1.5;g.beginPath();g.moveTo(...root);g.lineTo(...wrist);g.stroke()}
-    g.fillStyle='#ffd25a';g.beginPath();g.arc(wrist[0],wrist[1],2.6,0,7);g.fill();
+    
     g.restore();
   }
 }
