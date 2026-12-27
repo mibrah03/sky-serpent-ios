@@ -951,7 +951,7 @@ div.opt{box-sizing:border-box}
     </div>
     <h2 class="store-title">CHARACTERS</h2>
     <div class="grid" id="cGrid"></div>
-    <p class="proto" id="cNote">Characters change how you look. Watch ads to unlock Rocky and Speedy, or get Pro to unlock everyone right away.</p>
+    <p class="proto" id="charNote">Characters change how you look. Watch ads to unlock Rocky and Speedy, or get Pro to unlock everyone right away.</p>
   </section>
 
   <section id="shop" class="screen" hidden style="background:rgba(4,7,18,.86)">
@@ -2994,7 +2994,7 @@ function countUp(el,to,ms,delay){el.textContent='0';const t0=performance.now()+d
 
 /* ---------- store / pro / out of lives ---------- */
 function renderChars(){
-  if(WEB&&$('cNote'))$('cNote').textContent=ALLCH?'Characters change how you look. Pick your favourite!':'Characters change how you look. Nova is a Pro exclusive in the iPhone app.';
+  if(WEB&&$('charNote'))$('charNote').textContent=ALLCH?'Characters change how you look. Pick your favourite!':'Characters change how you look. Nova is a Pro exclusive in the iPhone app.';
   const grid=$('cGrid');grid.innerHTML='';
   for(const c of CHARS){
     const owned=ownsChar(c),on=curChar().id===c.id,seen=(S.charAds||{})[c.id]||0;
@@ -3005,7 +3005,7 @@ function renderChars(){
     const im=IMG['p_'+c.id];
     if(c.id==='cosmo')drawHead(g,48,50,28,HELMETS[0],0,1);
     else if(im&&im.ok){g.save();g.beginPath();g.arc(48,48,40,0,7);g.clip();g.drawImage(im,8,8,80,80);g.restore();if(!owned){g.fillStyle='rgba(4,7,18,.35)';g.beginPath();g.arc(48,48,40,0,7);g.fill()}}
-    card.insertAdjacentHTML('beforeend',`<b>${c.name}${c.pro?' <span style="color:#ffcf5a">★ PRO</span>':''}</b><small>${c.desc}</small>`+(!owned&&!c.pro?`<span class="wline"><i class="wbar"><i style="width:${Math.round(seen/c.ads*100)}%"></i></i>${seen}/${c.ads}</span>`:''));
+    card.insertAdjacentHTML('beforeend',`<b>${c.name}${c.pro&&!ALLCH?' <span style="color:#ffcf5a">★ PRO</span>':''}</b><small>${c.desc}</small>`+(!owned&&!c.pro?`<span class="wline"><i class="wbar"><i style="width:${Math.round(seen/c.ads*100)}%"></i></i>${seen}/${c.ads}</span>`:''));
     const b=document.createElement('button');
     if(on){b.className='equipped';b.textContent='Selected'}
     else if(owned){b.className='equip';b.textContent='Select';b.onclick=()=>{S.char=c.id;save();renderChars();snd(700,.1,'triangle')}}
