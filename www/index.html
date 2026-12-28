@@ -3181,7 +3181,8 @@ function purchaseDone(msg){
 }
 $('restoreBtn').onclick=async()=>{const ids=await window.Native.restore();
   if(ids===null){toast('Could not reach the '+(/iPhone|iPad|iPod/.test(navigator.userAgent)?'App Store':'Play Store')+'. Try again.');return}
-  toast(applyOwned(ids)?'Purchases restored':'No past purchases to restore');refreshAll()};
+  const known=ids.filter(id=>NONCONSUMABLE[id]);
+  toast(applyOwned(ids)?'Purchases restored':known.length?'Your purchases are already active ✓':'No past purchases to restore');refreshAll()};
 const PRO_USD='4.99';
 /* ---------- rewarded ads: always the player's choice; Pro players get the reward without watching ---------- */
 if(!window.SKY_CONFIG)window.SKY_CONFIG={adsEnabled:true};
