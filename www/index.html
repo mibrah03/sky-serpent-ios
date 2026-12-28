@@ -779,6 +779,9 @@ div.opt{box-sizing:border-box}
 .adsim i{width:160px;height:6px;border-radius:9px;background:rgba(255,255,255,.15);overflow:hidden;position:relative}
 .adsim i::after{content:"";position:absolute;inset:0;background:#ffc531;transform-origin:left;animation:adbar 2.5s linear forwards}
 @keyframes adbar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+/* keep every pop-up panel inside the screen with a margin on both sides (some phones cut the edges off) */
+.screen .panel,.screen .spanel{max-width:100%;box-sizing:border-box}
 </style>
 </head>
 <body>
@@ -3177,6 +3180,9 @@ const ADS={
     let n=this.nat();
     if(n&&!n.ready){await initAds();n=this.nat()}
     if(n&&!n.ready){toast('No ad is ready right now. Try again in a minute.');return false}
+    // no ad loaded yet: try to fetch one now (up to 8 seconds) instead of failing straight away
+    if(n&&!n.hasAd&&n.preload){toast('Loading ad…');const got=await Promise.race([n.preload(),new Promise(r=>setTimeout(()=>r(false),8000))]);
+      if(!got){toast('No ad is available right now. Please try again in a minute.');return false}}
     if(n){MUSIC.stop&&MUSIC.stop();const r=await n.showRewarded();MUSIC.start&&MUSIC.start();
       if(!r.ok)toast(r.reason==='closed-early'?'Watch the whole ad to get the reward.':'No ad is ready right now. Try again in a minute.');
       return r.ok}
